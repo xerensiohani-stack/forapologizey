@@ -1,1 +1,1120 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Agar website responsive di HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Only Love </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #ffffff 0%,
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #e6f8ff,
+                    #c5edff,
+                    #dff7ff
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================
+           BUNGA BERJATUHAN
+        ===================================== */
+
+        .flowers {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            z-index: 0;
+        }
+
+        .flower {
+            position: absolute;
+
+            top: -50px;
+
+            font-size: 25px;
+
+            opacity: 0.75;
+
+            animation: fall linear infinite;
+        }
+
+        .flower:nth-child(1) {
+            left: 5%;
+            animation-duration: 8s;
+        }
+
+        .flower:nth-child(2) {
+            left: 18%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        .flower:nth-child(3) {
+            left: 32%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        .flower:nth-child(4) {
+            left: 47%;
+            animation-duration: 11s;
+            animation-delay: 3s;
+        }
+
+        .flower:nth-child(5) {
+            left: 60%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .flower:nth-child(6) {
+            left: 73%;
+            animation-duration: 9s;
+            animation-delay: 4s;
+        }
+
+        .flower:nth-child(7) {
+            left: 86%;
+            animation-duration: 7s;
+            animation-delay: 2s;
+        }
+
+        .flower:nth-child(8) {
+            left: 96%;
+            animation-duration: 10s;
+        }
+
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translateY(-50px)
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    translateY(110vh)
+                    rotate(360deg);
+            }
+
+        }
+
+
+        /* =====================================
+           CONTAINER UTAMA
+        ===================================== */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            min-height: 560px;
+
+            background:
+                rgba(255, 255, 255, 0.70);
+
+            backdrop-filter: blur(15px);
+
+            -webkit-backdrop-filter: blur(15px);
+
+            border:
+                2px solid
+                rgba(255, 255, 255, 0.8);
+
+            border-radius: 35px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(73, 157, 190, 0.25);
+
+            position: relative;
+
+            z-index: 2;
+
+            overflow: hidden;
+        }
+
+
+        /* =====================================
+           SLIDE
+        ===================================== */
+
+        .slide {
+
+            display: none;
+
+            min-height: 560px;
+
+            width: 100%;
+
+            padding:
+                50px 40px;
+
+            text-align: center;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            animation:
+                fadeIn 0.6s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
+
+
+        /* =====================================
+           TEXT
+        ===================================== */
+
+        .small-title {
+
+            color: #5a9eb8;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+
+            letter-spacing: 2px;
+        }
+
+
+        h1 {
+
+            color: #438da9;
+
+            font-size: 36px;
+
+            line-height: 1.2;
+
+            margin-bottom: 20px;
+        }
+
+
+        h2 {
+
+            color: #438da9;
+
+            font-size: 28px;
+
+            line-height: 1.3;
+
+            margin-bottom: 15px;
+        }
+
+
+        p {
+
+            color: #4c7180;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            max-width: 500px;
+        }
+
+
+        .heart {
+
+            font-size: 60px;
+
+            margin-bottom: 15px;
+
+            animation:
+                heartbeat 1.5s infinite;
+        }
+
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+        }
+
+
+        /* =====================================
+           FOTO BESAR
+        ===================================== */
+
+        .photo {
+
+            width: min(230px, 65vw);
+
+            height: min(280px, 70vw);
+
+            object-fit: cover;
+
+            border-radius: 22px;
+
+            border: 7px solid white;
+
+            box-shadow:
+                0 15px 35px
+                rgba(63, 144, 175, 0.25);
+
+            margin-bottom: 25px;
+
+            transform: rotate(-2deg);
+
+            display: block;
+        }
+
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        button {
+
+            border: none;
+
+            margin-top: 30px;
+
+            padding:
+                13px 30px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #75c9e5,
+                    #54afd0
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px
+                rgba(72, 160, 193, 0.25);
+
+            transition:
+                0.3s;
+        }
+
+
+        button:hover {
+
+            transform:
+                translateY(-3px)
+                scale(1.03);
+        }
+
+
+        /* =====================================
+           POLAROID LANDSCAPE
+        ===================================== */
+
+        .polaroid-container {
+
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-top: 20px;
+
+            padding:
+                10px 8px 15px;
+        }
+
+
+        .polaroid {
+
+            background: white;
+
+            padding: 8px;
+
+            padding-bottom: 28px;
+
+            width: 100%;
+
+            box-shadow:
+                0 8px 20px
+                rgba(60, 130, 155, 0.25);
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+
+        /* FOTO LANDSCAPE */
+
+        .polaroid img {
+
+            width: 100%;
+
+            height: 120px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        .polaroid:nth-child(1) {
+
+            transform:
+                rotate(-6deg);
+        }
+
+
+        .polaroid:nth-child(2) {
+
+            transform:
+                rotate(3deg);
+        }
+
+
+        .polaroid:nth-child(3) {
+
+            transform:
+                rotate(-4deg);
+        }
+
+
+        .polaroid:nth-child(4) {
+
+            transform:
+                rotate(6deg);
+        }
+
+
+        .polaroid:hover {
+
+            transform:
+                translateY(-8px)
+                rotate(0deg)
+                scale(1.03);
+        }
+
+
+        /* =====================================
+           CAPTION
+        ===================================== */
+
+        .caption {
+
+            position: absolute;
+
+            bottom: 5px;
+
+            left: 0;
+
+            right: 0;
+
+            text-align: center;
+
+            font-family: cursive;
+
+            color: #6b9aaa;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================
+           BUNGA POJOK
+        ===================================== */
+
+        .corner-flower {
+
+            position: absolute;
+
+            font-size: 50px;
+
+            opacity: 0.55;
+
+            z-index: 3;
+
+            pointer-events: none;
+        }
+
+
+        .top-left {
+
+            top: 8px;
+
+            left: 12px;
+
+            transform:
+                rotate(-20deg);
+        }
+
+
+        .top-right {
+
+            top: 8px;
+
+            right: 12px;
+
+            transform:
+                rotate(20deg);
+        }
+
+
+        .bottom-left {
+
+            bottom: 8px;
+
+            left: 12px;
+
+            transform:
+                rotate(15deg);
+        }
+
+
+        .bottom-right {
+
+            bottom: 8px;
+
+            right: 12px;
+
+            transform:
+                rotate(-15deg);
+        }
+
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media (max-width: 700px) {
+
+            body {
+
+                padding: 15px;
+            }
+
+
+            .container {
+
+                max-width: 600px;
+
+                border-radius: 30px;
+            }
+
+
+            .slide {
+
+                padding:
+                    45px 30px;
+            }
+
+        }
+
+
+        /* =====================================
+           HP
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 10px;
+
+                overflow-y: auto;
+
+                align-items: flex-start;
+
+                padding-top: 15px;
+
+                padding-bottom: 15px;
+            }
+
+
+            .container {
+
+                width: 100%;
+
+                min-height: 0;
+
+                border-radius: 25px;
+            }
+
+
+            .slide {
+
+                min-height: 0;
+
+                padding:
+                    45px 20px;
+            }
+
+
+            .heart {
+
+                font-size: 48px;
+            }
+
+
+            h1 {
+
+                font-size: 28px;
+
+                margin-bottom: 15px;
+            }
+
+
+            h2 {
+
+                font-size: 23px;
+            }
+
+
+            p {
+
+                font-size: 14px;
+
+                line-height: 1.7;
+            }
+
+
+            /* FOTO UTAMA */
+
+            .photo {
+
+                width: 180px;
+
+                height: 230px;
+
+                margin-bottom: 22px;
+            }
+
+
+            /* POLAROID HP */
+
+            .polaroid-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 16px;
+
+                width: 100%;
+
+                padding:
+                    10px 5px 20px;
+            }
+
+
+            .polaroid {
+
+                width: 100%;
+
+                padding: 6px;
+
+                padding-bottom: 23px;
+            }
+
+
+            .polaroid img {
+
+                width: 100%;
+
+                height: 100px;
+
+                object-fit: cover;
+            }
+
+
+            .caption {
+
+                font-size: 10px;
+
+                bottom: 5px;
+            }
+
+
+            button {
+
+                padding:
+                    12px 28px;
+
+                font-size: 14px;
+
+                margin-top: 25px;
+            }
+
+
+            .corner-flower {
+
+                font-size: 35px;
+            }
+
+        }
+
+
+        /* =====================================
+           HP KECIL
+        ===================================== */
+
+        @media (max-width: 360px) {
+
+            body {
+
+                padding: 7px;
+            }
+
+
+            .slide {
+
+                padding:
+                    38px 15px;
+            }
+
+
+            h1 {
+
+                font-size: 25px;
+            }
+
+
+            h2 {
+
+                font-size: 21px;
+            }
+
+
+            p {
+
+                font-size: 13px;
+            }
+
+
+            .photo {
+
+                width: 160px;
+
+                height: 205px;
+            }
+
+
+            .polaroid-container {
+
+                gap: 14px;
+            }
+
+
+            .polaroid {
+
+                padding: 5px;
+
+                padding-bottom: 20px;
+            }
+
+
+            .polaroid img {
+
+                height: 85px;
+            }
+
+
+            .caption {
+
+                font-size: 9px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         BUNGA BERJATUHAN
+    ====================================== -->
+
+    <div class="flowers">
+
+        <div class="flower">🌸</div>
+        <div class="flower">🌷</div>
+        <div class="flower">🌼</div>
+        <div class="flower">🌸</div>
+        <div class="flower">🌷</div>
+        <div class="flower">🌼</div>
+        <div class="flower">🌸</div>
+        <div class="flower">🌷</div>
+
+    </div>
+
+
+    <!-- =====================================
+         CONTAINER
+    ====================================== -->
+
+    <div class="container">
+
+
+        <!-- BUNGA POJOK -->
+
+        <div class="corner-flower top-left">
+            🌷
+        </div>
+
+        <div class="corner-flower top-right">
+            🌸
+        </div>
+
+        <div class="corner-flower bottom-left">
+            🌼
+        </div>
+
+        <div class="corner-flower bottom-right">
+            🌷
+        </div>
+
+
+
+        <!-- =====================================
+             SLIDE 1
+        ====================================== -->
+
+        <section
+            class="slide active"
+            id="slide1"
+        >
+
+            <div class="heart">
+                💙
+            </div>
+
+
+            <div class="small-title">
+                FOR MY BEAUTIFUL WIFE
+            </div>
+
+
+            <h1>
+                hai sayang 🌷
+            </h1>
+
+
+            <p>
+
+                Aku cuma mau bilang sesuatu...
+
+                <br><br>
+
+                Dari sekian banyak hal yang
+                terjadi dalam hidupku,
+                bertemu sama kamu adalah
+                salah satu hal yang paling
+                aku syukuri.
+
+                <br><br>
+
+                ish aku ga puitis
+                <b>klik ajalah</b>
+
+            </p>
+
+
+            <button onclick="nextSlide()">
+                Next >
+            </button>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SLIDE 2
+        ====================================== -->
+
+        <section
+            class="slide"
+            id="slide2"
+        >
+
+
+            <!--
+                FOTO UTAMA
+
+                GANTI FOTO-UTAMA.JPG
+                DENGAN FOTO PACAR KAMU
+            -->
+
+            <img
+                src="https://i.postimg.cc/sgmW9VW0/IMG-20260814-WA0005.jpg"
+                class="photo"
+                alt="Foto pacar"
+            >
+
+
+            <h2>
+                My favorite person 💙
+            </h2>
+
+
+            <p>
+
+                Walaupun aku sering kesel ataupun
+                begitu sebaliknya, aku tetap
+                sayang banget sama kamu 
+            
+
+                <br><br>
+
+                Ga ada hal di dunia ini 
+                yang bisa benar benar mengungkapkan
+                rasa cinta aku ke kamu 
+                dari awal kita berjumpa
+
+            </p>
+
+
+            <button onclick="nextSlide()">
+                Next >
+            </button>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SLIDE 3
+        ====================================== -->
+
+        <section
+            class="slide"
+            id="slide3"
+        >
+
+
+            <div class="heart">
+                🌷
+            </div>
+
+
+            <h2>
+                pap dari my wife.
+            </h2>
+
+
+            <p>
+                Beberapa foto kecil dari
+                orang yang paling spesial. 
+            </p>
+
+
+            <!-- =================================
+                 POLAROID LANDSCAPE
+            ================================== -->
+
+            <div class="polaroid-container">
+
+
+                <!-- FOTO 1 -->
+
+                <div class="polaroid">
+
+                    <img
+                        src="https://i.postimg.cc/HnwTgk4G/IMG-20260607-WA0001.jpg"
+                        alt="Foto 1"
+                    >
+
+                    <div class="caption">
+                        u
+                    </div>
+
+                </div>
+
+
+                <!-- FOTO 2 -->
+
+                <div class="polaroid">
+
+                    <img
+                        src="https://i.postimg.cc/cJvZJmMD/IMG-20260806-171302.jpg"
+                        alt="Foto 2"
+                    >
+
+                    <div class="caption">
+                        always
+                    </div>
+
+                </div>
+
+
+                <!-- FOTO 3 -->
+
+                <div class="polaroid">
+
+                    <img
+                        src="https://i.postimg.cc/RVgjnt02/IMG-20260822-WA0014.jpg"
+                        alt="Foto 3"
+                    >
+
+                    <div class="caption">
+                        be my
+                    </div>
+
+                </div>
+
+
+                <!-- FOTO 4 -->
+
+                <div class="polaroid">
+
+                    <img
+                        src="https://i.postimg.cc/VkHbJKMD/IMG-20260804-101847-png.png"
+                        alt="Foto 4"
+                    >
+
+                    <div class="caption">
+                        favorite
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <p style="margin-top:20px;">
+
+                <b>
+                    Thank you for being you
+                </b>
+
+            </p>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        let currentSlide = 1;
+
+
+        function nextSlide() {
+
+            document
+                .getElementById(
+                    "slide" + currentSlide
+                )
+                .classList.remove("active");
+
+
+            currentSlide++;
+
+
+            if (currentSlide > 3) {
+
+                currentSlide = 1;
+
+            }
+
+
+            document
+                .getElementById(
+                    "slide" + currentSlide
+                )
+                .classList.add("active");
+
+        }
+
+    </script>
+
+
+</body>
+</html>
+```
 
